@@ -1,0 +1,11 @@
+source,target,rule
+meter_reading.reading_date,vw_monthly_consumption.report_month,"substr(reading_date,1,7); group by month"
+service_site.service_zone,vw_monthly_consumption.service_zone,Join meter_reading→meter→service_site; group by zone
+meter_reading.reading_id,vw_monthly_consumption.reading_count,COUNT(*) after joins
+meter_reading.consumption_kwh,vw_monthly_consumption.total_kwh,"SUM(consumption_kwh), rounded to 2 decimals"
+meter_reading.quality_flag,vw_monthly_consumption.estimated_count,SUM(CASE quality_flag='Estimated' THEN 1 ELSE 0 END)
+sales_transaction.transaction_date,vw_monthly_sales.report_month,"substr(transaction_date,1,7); posted only"
+product.product_code,vw_monthly_sales.product_code,Join sales_transaction→contract→product; group by product
+sales_transaction.transaction_id,vw_monthly_sales.transaction_count,COUNT(*) after join; posting_status='Posted'
+sales_transaction.amount_cad,vw_monthly_sales.posted_amount_cad,"SUM(amount_cad), 2 decimals; posted only"
+sales_transaction.billed_kwh,vw_monthly_sales.billed_kwh,"SUM(billed_kwh), 2 decimals; posted only"

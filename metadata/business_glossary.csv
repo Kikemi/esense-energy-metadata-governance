@@ -1,0 +1,15 @@
+term,definition,domain,owner_role,linked_asset
+Customer,A party receiving an energy service.,Customer,Customer Services Manager,customer.customer_id
+Service zone,An illustrative geographic service territory.,Operational,Operations Manager,service_site.service_zone
+Meter,Equipment that records energy consumption at a service site.,Operational,Operations Manager,meter.meter_ref
+Interval consumption,"Energy consumed during a recorded metering interval, measured in kWh.",Operational,Operations Manager,meter_reading.consumption_kwh
+Estimated reading,Consumption value estimated rather than obtained as an actual measurement.,Operational,Operations Manager,meter_reading.quality_flag
+Outage duration,Time in minutes associated with an interruption event.,Operational,Operations Manager,outage_event.duration_minutes
+Energy product,A tariff or energy service made available for purchase.,Product,Commercial Manager,product.product_code
+Active contract,Commercial agreement whose recorded lifecycle status is Active.,Sales and Transactions,Commercial Manager,contract.contract_status
+Posted transaction,Billing transaction with posting_status equal to Posted.,Sales and Transactions,Finance Manager,sales_transaction.posting_status
+Posted amount,Net posted billing amount in CAD; excludes tax and pending transactions.,Sales and Transactions,Finance Manager,vw_monthly_sales.posted_amount_cad
+Active employee,Workforce record whose employment status is Active.,Employee,HR Manager,employee.employment_status
+Approved supplier,Supplier whose procurement approval status is Approved.,Supplier,Procurement Manager,supplier.approval_status
+Purchase order,Order requesting goods or services from a supplier.,Supplier,Procurement Manager,purchase_order.po_id
+Critical data element,An element requiring enhanced governance because its quality or protection supports a critical business process.,Cross-domain,Data Governance Lead,metadata/data_dictionary.csv

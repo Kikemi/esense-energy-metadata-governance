@@ -1,0 +1,7 @@
+process,input,activity,output,consumer,owner,systems
+Customer onboarding,Customer and service-site master,"Validate identifiers, assign service zone and link agreement",Approved customer/service relationship,Customer Services / Operations,Customer Services Manager,CRM → lake → warehouse
+Energy consumption reporting,Meter interval readings,"Validate meter linkage, flag estimates, aggregate by month and zone",Monthly energy consumption (kWh),Operations analysts,Operations Manager,Metering API → lake → warehouse → Power BI
+Revenue reporting,Posted billing transactions and product reference,Exclude pending items; join contract/product; aggregate net amounts,Monthly posted sales in CAD,Finance analysts,Finance Manager,ERP / CRM → lake → warehouse → Power BI
+Supply interruption monitoring,Outage events and service sites,Validate service linkage and duration; review categories,Operational interruption register,Operations team,Operations Manager,Operations platform → lake → warehouse
+Supplier procurement,Supplier and procurement orders,"Check approval status, authorised requester and order references",Traceable purchase records,Procurement team,Procurement Manager,ERP / HR → lake → warehouse
+Workforce master management,Restricted employee references,"Minimise fields, validate status and maintain restricted access",Governed workforce reference,Authorised HR/Procurement staff,HR Manager,HR → lake → warehouse

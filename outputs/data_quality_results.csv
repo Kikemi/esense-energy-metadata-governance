@@ -1,0 +1,12 @@
+rule_id,asset,description,exceptions,max_exceptions,result,scope
+DQ01,customer,Missing customer business reference,0,0,PASS,Synthetic local demonstration
+DQ02,customer,Duplicated customer references,0,0,PASS,Synthetic local demonstration
+DQ03,meter_reading,Negative consumption values,0,0,PASS,Synthetic local demonstration
+DQ04,meter_reading,Readings without a master meter,0,0,PASS,Synthetic local demonstration
+DQ05,meter_reading,Duplicate meter/date occurrences,0,0,PASS,Synthetic local demonstration
+DQ06,sales_transaction,Invalid posting state,0,0,PASS,Synthetic local demonstration
+DQ07,sales_transaction,Net amount exceeds rounding tolerance against illustrative rate,0,0,PASS,Synthetic local demonstration
+DQ08,purchase_order,Purchase orders linked to non-approved suppliers,0,0,PASS,Synthetic local demonstration
+DQ09,outage_event,Negative outage durations,0,0,PASS,Synthetic local demonstration
+DQ10,vw_monthly_sales,Difference between reported and source posted amounts (cents),0,0,PASS,Synthetic local demonstration
+DQ11,vw_monthly_consumption,Difference between aggregated report and original kWh (hundredths),0,0,PASS,Synthetic local demonstration

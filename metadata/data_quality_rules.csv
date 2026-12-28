@@ -1,0 +1,12 @@
+rule_id,asset,dimension,description,sql,max_exceptions,steward_role
+DQ01,customer,Completeness,Missing customer business reference,SELECT COUNT(*) FROM customer WHERE customer_ref IS NULL OR trim(customer_ref)='',0,Customer Data Steward
+DQ02,customer,Uniqueness,Duplicated customer references,SELECT COUNT(*) FROM (SELECT customer_ref FROM customer GROUP BY customer_ref HAVING count(*)>1),0,Customer Data Steward
+DQ03,meter_reading,Validity,Negative consumption values,SELECT COUNT(*) FROM meter_reading WHERE consumption_kwh<0,0,Metering Data Steward
+DQ04,meter_reading,Referential integrity,Readings without a master meter,SELECT COUNT(*) FROM meter_reading r LEFT JOIN meter m ON r.meter_id=m.meter_id WHERE m.meter_id IS NULL,0,Metering Data Steward
+DQ05,meter_reading,Uniqueness,Duplicate meter/date occurrences,"SELECT COUNT(*) FROM (SELECT meter_id,reading_date FROM meter_reading GROUP BY meter_id,reading_date HAVING count(*)>1)",0,Metering Data Steward
+DQ06,sales_transaction,Validity,Invalid posting state,"SELECT COUNT(*) FROM sales_transaction WHERE posting_status NOT IN ('Posted','Pending') OR posting_status IS NULL",0,Transaction Data Steward
+DQ07,sales_transaction,Accuracy (internal reconciliation),Net amount exceeds rounding tolerance against illustrative rate,"SELECT COUNT(*) FROM sales_transaction t JOIN contract c USING(contract_id) JOIN product p USING(product_id) WHERE abs(t.amount_cad-round(t.billed_kwh*p.unit_rate_cad,2))>0.011",0,Transaction Data Steward
+DQ08,purchase_order,Conformity,Purchase orders linked to non-approved suppliers,SELECT COUNT(*) FROM purchase_order po JOIN supplier s USING(supplier_id) WHERE s.approval_status<>'Approved',0,Supplier Data Steward
+DQ09,outage_event,Validity,Negative outage durations,SELECT COUNT(*) FROM outage_event WHERE duration_minutes<0,0,Operations Data Steward
+DQ10,vw_monthly_sales,Reconciliation,Difference between reported and source posted amounts (cents),SELECT cast(round(abs((SELECT sum(posted_amount_cad) FROM vw_monthly_sales)-(SELECT sum(amount_cad) FROM sales_transaction WHERE posting_status='Posted'))*100) AS INTEGER),0,Transaction Data Steward
+DQ11,vw_monthly_consumption,Reconciliation,Difference between aggregated report and original kWh (hundredths),SELECT cast(round(abs((SELECT sum(total_kwh) FROM vw_monthly_consumption)-(SELECT sum(consumption_kwh) FROM meter_reading))*100) AS INTEGER),0,Metering Data Steward

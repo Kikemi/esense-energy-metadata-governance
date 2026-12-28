@@ -1,0 +1,12 @@
+{
+  "assets": 14,
+  "fields": 69,
+  "cdes": 44,
+  "domains": 6,
+  "source_tables": 12,
+  "views": 2,
+  "synthetic_source_rows": 1541,
+  "quality_checks": 11,
+  "passes": 11,
+  "failures": 0
+}

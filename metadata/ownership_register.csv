@@ -1,0 +1,15 @@
+asset_id,asset_name,domain,owner_role,steward_role,status
+ES-CUSTOMER,customer,Customer,Customer Services Manager,Customer Data Steward,Demo — proposed metadata
+ES-SERVICE_SITE,service_site,Operational,Operations Manager,Operations Data Steward,Demo — proposed metadata
+ES-METER,meter,Operational,Operations Manager,Metering Data Steward,Demo — proposed metadata
+ES-METER_READING,meter_reading,Operational,Operations Manager,Metering Data Steward,Demo — proposed metadata
+ES-OUTAGE_EVENT,outage_event,Operational,Operations Manager,Operations Data Steward,Demo — proposed metadata
+ES-PRODUCT,product,Product,Commercial Manager,Product Data Steward,Demo — proposed metadata
+ES-CONTRACT,contract,Sales and Transactions,Commercial Manager,Sales Data Steward,Demo — proposed metadata
+ES-SALES_TRANSACTION,sales_transaction,Sales and Transactions,Finance Manager,Transaction Data Steward,Demo — proposed metadata
+ES-EMPLOYEE,employee,Employee,HR Manager,HR Data Steward,Demo — proposed metadata
+ES-SUPPLIER,supplier,Supplier,Procurement Manager,Supplier Data Steward,Demo — proposed metadata
+ES-PURCHASE_ORDER,purchase_order,Supplier,Procurement Manager,Supplier Data Steward,Demo — proposed metadata
+ES-PURCHASE_ORDER_LINE,purchase_order_line,Supplier,Procurement Manager,Supplier Data Steward,Demo — proposed metadata
+ES-VW_MONTHLY_CONSUMPTION,vw_monthly_consumption,Operational,Operations Manager,Metering Data Steward,Demo — proposed metadata
+ES-VW_MONTHLY_SALES,vw_monthly_sales,Sales and Transactions,Finance Manager,Transaction Data Steward,Demo — proposed metadata

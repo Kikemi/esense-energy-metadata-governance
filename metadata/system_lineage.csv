@@ -1,0 +1,13 @@
+lineage_id,domain,source,target,payload,transformation,evidence_status
+L01,Customer,crm,lake,Customer / site / contract extracts,Batch/API ingestion; preserve source IDs,Conceptual
+L02,Operational,meter,lake,Meter and interval readings,API ingestion; preserve timestamp and meter ID,Conceptual
+L03,Operational,ops,lake,Outage events,Batch/API ingestion; retain event category,Conceptual
+L04,Product; Sales and Transactions; Supplier,erp,lake,"Product, transactions, supplier and purchasing extracts",Batch ingestion; preserve business keys,Conceptual
+L05,Employee,hr,lake,Restricted workforce feed,Minimise fields; restricted access,Conceptual
+L06,Cross-domain,excel,lake,Approved reference metadata,Manual controlled import; version check,Conceptual
+L07,Cross-domain,lake,warehouse,Staged raw data,"Validate keys, types, domains and reconcile counts",Conceptual
+L08,Operational,warehouse,pbi,Monthly consumption and service-zone measures,Aggregate meter_reading → meter → service_site,Implemented locally as SQLite view + CSV; Power BI conceptual
+L09,Sales and Transactions,warehouse,pbi,Monthly posted sales metrics,Filter Posted; join contract/product; aggregate by month,Implemented locally as SQLite view + CSV; Power BI conceptual
+L10,Cross-domain,warehouse,purview,Asset and schema metadata,Supported scans or curated metadata import; validate lineage coverage,Conceptual
+L11,Cross-domain,pbi,purview,Report/dataset metadata,Supported integration subject to connector and permissions,Conceptual
+L12,Cross-domain,purview,sharepoint,Stewardship and issue references,Human review; link approved glossary and issue tickets,Conceptual
